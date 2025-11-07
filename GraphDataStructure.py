@@ -97,11 +97,20 @@ if __name__ == "__main__":
 
     g.show_graph()
 
-    print("BFS from A :", g.bfs('A'))
-    print("DFS from A :", g.dfs('A'))
+    bfs_order = g.bfs('A')
+    dfs_order = g.dfs('A')
 
-    # ไฮไลต์ลำดับ BFS บนกราฟ
+    print("BFS from A :", bfs_order)
+    print("DFS from A :", dfs_order)
+
+    # กราฟที่ 1 : ไฮไลต์ลำดับ BFS
     g.plot_graph(
-        title="Graph Structure (highlight BFS order)",
-        highlight_nodes=g.bfs('A')
+        title="Graph Structure (BFS order)",
+        highlight_nodes=bfs_order
+    )
+
+    # กราฟที่ 2 : ไฮไลต์ลำดับ DFS
+    g.plot_graph(
+        title="Graph Structure (DFS order)",
+        highlight_nodes=dfs_order
     )
